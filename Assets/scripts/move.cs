@@ -1,7 +1,6 @@
-using JetBrains.Annotations;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Move : MonoBehaviour
 {
@@ -9,9 +8,16 @@ public class Move : MonoBehaviour
     public float playerSpeed = 5f;
     Vector2 movement;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [SerializeField] private int sceneToLoad = 1;
     void Start()
     {
 
+    }
+
+    public void LoadScene(int scene)
+    {
+        SceneManager.LoadScene(scene);
     }
 
     void OnTriggerEnter2D(Collider2D doorhitbox)
@@ -47,6 +53,10 @@ public class Move : MonoBehaviour
 
         {
             Debug.Log("E pressed");
+
+            LoadScene(sceneToLoad);
+
+
 
         }
         {
